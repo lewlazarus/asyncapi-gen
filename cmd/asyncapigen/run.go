@@ -374,20 +374,25 @@ func unwrapPath(err error) error {
 }
 
 func (a *app) validate(args []string) int {
-	fs := newFlagSet("validate", a.stderr, "Usage: asyncapigen validate <file>...\n")
-	if err := fs.Parse(args); err != nil {
+	flags := newFlagSet("validate", a.stderr, "Usage: asyncapigen validate <file>...\n")
+	if err := flags.Parse(args); err != nil {
 		return flagExit(err)
 	}
-	if fs.NArg() == 0 {
+	if flags.NArg() == 0 {
 		fmt.Fprint(a.stderr, "validate: at least one file is required\n")
 		return exitUsage
 	}
 	var invalid diag.List
-	for _, file := range fs.Args() {
+	for _, file := range flags.Args() {
 		bad := func(format string, args ...any) diag.Diagnostic {
 			return diag.New(diag.ValidateInvalid, diag.Pos{File: file}, format, args...)
 		}
 		data, err := os.ReadFile(file)
+		if errors.Is(err, fs.ErrNotExist) {
+			// The OS error text differs between platforms; keep the message stable.
+			invalid.Add(bad("file not found"))
+			continue
+		}
 		if err != nil {
 			invalid.Add(bad("cannot read: %v", unwrapPath(err)))
 			continue

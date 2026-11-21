@@ -1,0 +1,3 @@
+# Golden files and txtar fixtures are compared byte-for-byte against LF output;
+# keep LF on every platform, including Windows checkouts.
+* text=auto eol=lf
