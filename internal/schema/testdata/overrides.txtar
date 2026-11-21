@@ -1,0 +1,116 @@
+CFG-15 typeOverrides: known keywords are parsed (so field directives can
+refine them), unknown ones are copied verbatim in their original order.
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+-- asyncapigen.yaml --
+version: 1
+schema:
+  typeOverrides:
+    example.com/x/m.Money:
+      type: [string, "null"]
+      title: Money
+      description: Amount with currency.
+      format: decimal
+      contentEncoding: utf-8
+      pattern: '^\d+$'
+      minLength: 1
+      maxLength: 20
+      enum: ["1", "2"]
+      default: "1"
+      examples: ["1", {a: [1, 2], b: true}]
+      deprecated: true
+      x-unit: EUR
+      additionalProperties: false
+    example.com/x/m.Range:
+      type: object
+      properties:
+        from: { type: integer, minimum: 0, exclusiveMinimum: -1 }
+        to: { type: integer, maximum: 10.5, exclusiveMaximum: 11 }
+      required: [from]
+    example.com/x/m.List:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 3
+      minimum: abc
+services:
+  - name: s
+    packages: ["./m"]
+-- payloads --
+P
+-- m/m.go --
+package m
+
+// P uses overridden types.
+type P struct {
+	// Money gets refined by a field directive.
+	//asyncapi:maxLength 10
+	M Money `json:"m"`
+	R Range `json:"r"`
+	L List  `json:"l"`
+}
+
+type Money struct{ v int }
+type Range struct{ a, b int }
+type List struct{ v []string }
+-- want --
+payloads:
+  P:
+    $ref: '#/components/schemas/P'
+components:
+  P:
+    type: object
+    description: P uses overridden types.
+    properties:
+      m:
+        type:
+          - string
+          - "null"
+        format: decimal
+        contentEncoding: utf-8
+        title: Money
+        description: Money gets refined by a field directive.
+        enum:
+          - "1"
+          - "2"
+        default: "1"
+        minLength: 1
+        maxLength: 10
+        pattern: ^\d+$
+        deprecated: true
+        examples:
+          - "1"
+          - a:
+              - 1
+              - 2
+            b: true
+        x-unit: EUR
+        additionalProperties: false
+      r:
+        type: object
+        properties:
+          from:
+            type: integer
+            minimum: 0
+            exclusiveMinimum: -1
+          to:
+            type: integer
+            maximum: 10.5
+            exclusiveMaximum: 11
+        required:
+          - from
+      l:
+        type: array
+        items:
+          type: string
+        minItems: 1
+        maxItems: 3
+        minimum: abc
+    required:
+      - m
+      - r
+      - l
+    x-go-type: example.com/x/m.P

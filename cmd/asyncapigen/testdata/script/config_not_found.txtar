@@ -1,0 +1,9 @@
+# AG1001: missing config file → exit 2 with a hint.
+! exec asyncapigen generate
+stderr 'error AG1001: config file asyncapigen.yaml not found'
+stderr 'hint: create one with `asyncapigen init`'
+stderr '1 diagnostic \(1 error, 0 warnings\)'
+
+# --config points elsewhere.
+! exec asyncapigen --config other.yaml check
+stderr 'AG1001: config file other.yaml not found'

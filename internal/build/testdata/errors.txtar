@@ -1,0 +1,142 @@
+Build-level diagnostics: AG3002, AG3006 (incl. AN-67), AG3007, AG3008,
+AG3009, AG3010, AG3011, AG3012, AG3019, AG3020, AG3021, AG1009.
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+-- asyncapigen.yaml --
+version: 1
+services:
+  - name: a
+    packages: ["./a"]
+    servers:
+      kafka:
+        host: k:9092
+        protocol: kafka
+-- a/subjects.go --
+package a
+
+const (
+	Bad   = "a.%x"
+	Part  = "a.id%s"
+	Mixed = "a.{id}.%s"
+	Many  = "a.%s.%s"
+	One   = "one.%s"
+)
+-- a/a.go --
+package a
+
+// T is a type.
+type T struct{}
+
+// Tick is not a struct.
+type Tick int
+
+
+
+
+//asyncapi:operation send dup
+//asyncapi:id same
+//asyncapi:message T
+func F1() {}
+
+//asyncapi:operation send dup
+//asyncapi:id same
+//asyncapi:message T
+func F2() {}
+
+//asyncapi:operation send a..b
+//asyncapi:message T
+func F3() {}
+
+//asyncapi:operation send a.%s
+//asyncapi:message T
+func F4() {}
+
+//asyncapi:operation send a.*
+//asyncapi:message T
+func F5() {}
+
+//asyncapi:operation send p.{id}
+//asyncapi:param other Nope
+//asyncapi:message T
+func F6() {}
+
+//asyncapi:operation send q.{id}
+//asyncapi:param id One
+//asyncapi:message T
+func F7() {}
+
+//asyncapi:operation send q.{id}
+//asyncapi:param id Two
+//asyncapi:message T
+func F8() {}
+
+//asyncapi:operation send queue.on.send
+//asyncapi:message T
+//asyncapi:nats.queue workers
+func F9() {}
+
+//asyncapi:operation receive c.*
+//asyncapi:message T
+func F10() {}
+
+//asyncapi:operation receive c.any
+//asyncapi:message T
+func F11() {}
+
+//asyncapi:operation send @Bad
+//asyncapi:message T
+func F12() {}
+
+//asyncapi:operation send @Part
+//asyncapi:message T
+func F13() {}
+
+//asyncapi:operation send @Mixed
+//asyncapi:message T
+func F14() {}
+
+//asyncapi:operation send @Many
+//asyncapi:param first
+//asyncapi:message T
+func F15() {}
+
+//asyncapi:operation send @One
+//asyncapi:param x
+//asyncapi:param y
+//asyncapi:message T
+func F16() {}
+
+//asyncapi:operation send ticks
+//asyncapi:message Tick
+//asyncapi:message example.com/x/a/b.Tick
+func F17() {}
+-- a/b/b.go --
+package b
+
+// Tick from b.
+type Tick string
+-- want --
+=== diagnostics
+a/a.go:17:1: error AG3002: duplicate operation ID "same" in service "a"
+	hint: set a unique //asyncapi:id
+a/a.go:22:1: error AG3006: invalid NATS subject "a..b": empty token (leading, trailing or double '.')
+a/a.go:26:1: error AG3006: literal address "a.%s" contains '%'
+	hint: use {name} for variable parts; printf templates are only converted for @-references
+a/a.go:30:1: error AG3007: cannot send to wildcard subject "a.*"; wildcards are only valid for receive
+	hint: use a {parameter} token for a variable part of the subject
+a/a.go:35:1: error AG3008: parameter "other" is not in address "p.{id}"
+a/a.go:44:1: error AG3009: parameter "id" of channel "q.id" has conflicting descriptions: "One" and "Two"
+a/a.go:51:1: error AG3010: "asyncapi:nats.queue" is only valid for receive operations
+a/a.go:58:1: error AG3011: addresses "c.*" and "c.any" map to the same channel ID "c.any"
+a/a.go:62:1: error AG3019: address "a.%x" uses unsupported formatting "%x"; only %s, %d and %v are supported
+a/a.go:66:1: error AG3019: printf verb in address "a.id%s" must be a whole subject token
+a/a.go:70:1: error AG3020: address "a.{id}.%s" mixes printf verbs and {name} parameters
+a/a.go:74:1: warning AG3021: printf verb #2 in address "a.%s.%s" has no "asyncapi:param" directive; named "p2"
+	hint: add //asyncapi:param <name> [description] for each verb, in order
+a/a.go:81:1: error AG3008: "asyncapi:operation" has more "asyncapi:param" directives than printf verbs in "one.%s"
+a/a.go:87:1: error AG3012: types example.com/x/a.Tick and example.com/x/a/b.Tick both produce message "Tick"
+	hint: add a //asyncapi:name directive to one of the types
+asyncapigen.yaml:3:5: error AG1009: server "kafka" uses protocol "kafka", which has no binding; supported: nats

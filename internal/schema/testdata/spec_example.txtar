@@ -1,0 +1,86 @@
+The example of docs/spec/02-schema-mapping.md §10.
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+-- payloads --
+Order
+-- m/m.go --
+package m
+
+import "time"
+
+type Order struct {
+	// ID of the order.
+	ID      string            `json:"id"`
+	Items   []Item            `json:"items"`
+	Note    *string           `json:"note"`
+	Coupon  *string           `json:"coupon,omitempty"`
+	Meta    map[string]string `json:"meta,omitempty"`
+	Status  Status            `json:"status"`
+	Created time.Time         `json:"created_at"`
+	Qty     int               `json:"qty,string"`
+	secret  string
+}
+
+type Item struct {
+	SKU string `json:"sku"`
+}
+
+type Status string
+
+const StatusNew Status = "new"
+-- want --
+payloads:
+  Order:
+    $ref: '#/components/schemas/Order'
+components:
+  Item:
+    type: object
+    properties:
+      sku:
+        type: string
+    required:
+      - sku
+    x-go-type: example.com/x/m.Item
+  Order:
+    type: object
+    properties:
+      id:
+        type: string
+        description: ID of the order.
+      items:
+        type: array
+        items:
+          $ref: '#/components/schemas/Item'
+      note:
+        type:
+          - string
+          - "null"
+      coupon:
+        type: string
+      meta:
+        type: object
+        additionalProperties:
+          type: string
+      status:
+        $ref: '#/components/schemas/Status'
+      created_at:
+        type: string
+        format: date-time
+      qty:
+        type: string
+    required:
+      - id
+      - items
+      - note
+      - status
+      - created_at
+      - qty
+    x-go-type: example.com/x/m.Order
+  Status:
+    type: string
+    enum:
+      - new
+    x-go-type: example.com/x/m.Status

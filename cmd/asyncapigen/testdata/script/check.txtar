@@ -1,0 +1,59 @@
+# check: missing files (AG5005), exit 1.
+! exec asyncapigen check
+stderr 'docs/asyncapi/users.yaml: error AG5005: docs/asyncapi/users.yaml is missing'
+! stdout .
+
+# Up to date after generate.
+exec asyncapigen generate
+exec asyncapigen check
+stderr '^up to date docs/asyncapi/users.yaml$'
+! stdout .
+
+# Out of date: unified diff on stdout, AG5004 on stderr, exit 1 (CLI-10).
+cp changed.go users/users.go
+! exec asyncapigen check
+stderr 'docs/asyncapi/users.yaml: error AG5004: docs/asyncapi/users.yaml is out of date'
+stdout '^--- docs/asyncapi/users.yaml \(on disk\)$'
+stdout '^\+\+\+ docs/asyncapi/users.yaml \(generated\)$'
+stdout '^-  users.created:$'
+stdout '^\+  users.registered:$'
+
+# Generation errors win: exit 2, no comparison.
+cp broken.go users/broken.go
+! exec asyncapigen check
+stderr 'AG2002'
+! stderr 'AG5004'
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+-- asyncapigen.yaml --
+version: 1
+services:
+  - name: users
+    packages: ["./users"]
+-- users/users.go --
+package users
+
+// UserCreated is an event.
+type UserCreated struct{}
+
+//asyncapi:operation send users.created
+//asyncapi:message UserCreated
+func Publish() {}
+-- changed.go --
+package users
+
+// UserCreated is an event.
+type UserCreated struct{}
+
+//asyncapi:operation send users.registered
+//asyncapi:message UserCreated
+func Publish() {}
+-- broken.go --
+package users
+
+//asyncapi:operation send x
+//asyncapi:mesage UserCreated
+func Broken() {}

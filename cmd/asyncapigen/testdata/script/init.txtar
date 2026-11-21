@@ -1,0 +1,64 @@
+# init detects main packages under ./cmd/* and ./services/*.
+exec asyncapigen init
+stderr 'wrote asyncapigen.yaml with 3 service\(s\)'
+grep '^  - name: billing$' asyncapigen.yaml
+grep 'packages: \["./services/billing/..."\]' asyncapigen.yaml
+grep '^  - name: users_api$' asyncapigen.yaml
+grep '^  - name: worker$' asyncapigen.yaml
+! grep 'tools' asyncapigen.yaml
+
+# The starter config is valid and generates.
+exec asyncapigen generate
+stderr 'wrote docs/asyncapi/billing.yaml'
+stderr 'warning AG3013: service "users_api" has no operations'
+
+# init never overwrites.
+! exec asyncapigen init
+stderr 'asyncapigen.yaml already exists; not overwriting it'
+
+# Without main packages, a single catch-all service is written.
+cd empty
+exec asyncapigen --config custom.yaml init
+grep '^  - name: app$' custom.yaml
+exec asyncapigen --config custom.yaml generate
+
+-- go.mod --
+module example.com/shop
+
+go 1.27
+-- cmd/Users_API/main.go --
+package main
+
+func main() {}
+-- cmd/worker/main.go --
+package main
+
+func main() {}
+-- services/billing/main.go --
+package main
+
+// Event is an event.
+type Event struct{}
+
+//asyncapi:operation receive users.created
+//asyncapi:message Event
+func handle() {}
+
+func main() {}
+-- tools/gen/main.go --
+package main
+
+func main() {}
+-- empty/go.mod --
+module example.com/empty
+
+go 1.27
+-- empty/lib/lib.go --
+package lib
+
+// T is an event.
+type T struct{}
+
+//asyncapi:operation send t
+//asyncapi:message T
+func F() {}

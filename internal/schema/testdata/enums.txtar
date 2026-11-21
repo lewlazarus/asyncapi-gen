@@ -1,0 +1,121 @@
+SM-60..62 enums; SM-50 enum types become components.
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+-- payloads --
+Order
+-- m/m.go --
+package m
+
+// Order uses enums.
+type Order struct {
+	Status   Status   `json:"status"`
+	Priority Priority `json:"priority"`
+	Color    Color    `json:"color"`
+	Plain    Plain    `json:"plain"`
+	// Size has a field-level enum.
+	//asyncapi:enum S, M, L
+	Size string `json:"size"`
+	//asyncapi:enum 1, 2, x
+	Bad  int     `json:"bad"`
+	Opt  *Status `json:"opt"`
+}
+
+// Status of an order.
+type Status string
+
+// Statuses in source order; unexported and duplicates are skipped.
+const (
+	StatusNew     Status = "new"
+	StatusPaid    Status = "paid"
+	statusHidden  Status = "hidden"
+	StatusNewCopy Status = "new"
+)
+
+const StatusDone Status = "done"
+
+// Priority is an int enum.
+type Priority int
+
+const (
+	Low Priority = iota + 1
+	High
+)
+
+// Color has an explicit enum that replaces inferred values.
+//
+//asyncapi:enum ["red", "green"]
+type Color string
+
+const Blue Color = "blue"
+
+// Plain has no constants, so it is inlined.
+type Plain string
+-- want --
+payloads:
+  Order:
+    $ref: '#/components/schemas/Order'
+components:
+  Color:
+    type: string
+    description: Color has an explicit enum that replaces inferred values.
+    enum:
+      - red
+      - green
+    x-go-type: example.com/x/m.Color
+  Order:
+    type: object
+    description: Order uses enums.
+    properties:
+      status:
+        $ref: '#/components/schemas/Status'
+      priority:
+        $ref: '#/components/schemas/Priority'
+      color:
+        $ref: '#/components/schemas/Color'
+      plain:
+        type: string
+        description: Plain has no constants, so it is inlined.
+      size:
+        type: string
+        description: Size has a field-level enum.
+        enum:
+          - S
+          - M
+          - L
+      bad:
+        type: integer
+        format: int64
+      opt:
+        oneOf:
+          - $ref: '#/components/schemas/Status'
+          - type: "null"
+    required:
+      - status
+      - priority
+      - color
+      - plain
+      - size
+      - bad
+      - opt
+    x-go-type: example.com/x/m.Order
+  Priority:
+    type: integer
+    format: int64
+    description: Priority is an int enum.
+    enum:
+      - 1
+      - 2
+    x-go-type: example.com/x/m.Priority
+  Status:
+    type: string
+    description: Status of an order.
+    enum:
+      - new
+      - paid
+      - done
+    x-go-type: example.com/x/m.Status
+diagnostics:
+  - 'm/m.go:12:2: error AG4008: enum value "x" does not match schema type integer'

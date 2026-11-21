@@ -1,0 +1,187 @@
+SM-01 levels 2-5: type directive, typeOverrides, built-ins (decimal SM-21,
+uuid), marshalers SM-30/31; AG4001/4002/4004; headers SM-70.
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+
+require (
+	github.com/google/uuid v0.0.0
+	github.com/shopspring/decimal v0.0.0
+)
+
+replace (
+	github.com/google/uuid => ./fake/uuid
+	github.com/shopspring/decimal => ./fake/decimal
+)
+-- fake/uuid/go.mod --
+module github.com/google/uuid
+
+go 1.27
+-- fake/uuid/uuid.go --
+package uuid
+
+type UUID [16]byte
+
+func (u UUID) MarshalText() ([]byte, error) { return nil, nil }
+-- fake/decimal/go.mod --
+module github.com/shopspring/decimal
+
+go 1.27
+-- fake/decimal/decimal.go --
+package decimal
+
+type Decimal struct{ v int }
+
+func (d Decimal) MarshalJSON() ([]byte, error) { return nil, nil }
+-- asyncapigen.yaml --
+version: 1
+schema:
+  decimal: number
+  typeOverrides:
+    example.com/x/m.Money: { type: string, pattern: '^\d+\.\d{2}$', x-unit: EUR }
+services:
+  - name: s
+    packages: ["./m"]
+-- payloads --
+Payment
+-- m/m.go --
+package m
+
+import (
+	"github.com/google/uuid"
+	"github.com/shopspring/decimal"
+)
+
+// Payment is a message with headers.
+//
+//asyncapi:headers PaymentHeaders
+type Payment struct {
+	ID     uuid.UUID       `json:"id"`
+	Amount decimal.Decimal `json:"amount"`
+	//asyncapi:type string
+	Fee    decimal.Decimal `json:"fee"`
+	Money  Money           `json:"money"`
+	Code   Code            `json:"code"`
+	Custom Custom          `json:"custom"`
+	Text   Text            `json:"text"`
+	Err    error           `json:"err"`
+	Ch     chan int        `json:"ch"`
+	ByKey  map[Key]string  `json:"by_key"`
+	ByText map[Text]string `json:"by_text"`
+	Cplx   complex128      `json:"cplx"`
+}
+
+// PaymentHeaders are NATS headers.
+type PaymentHeaders struct {
+	Trace string   `json:"X-Trace"`
+	Multi []string `json:"X-Multi"`
+	Count int      `json:"X-Count"`
+}
+
+// Money is overridden in config.
+type Money struct{ cents int64 }
+
+// Code has a type directive, so its marshaler is not consulted.
+//
+//asyncapi:type string
+//asyncapi:pattern ^[A-Z]{3}$
+type Code struct{ v string }
+
+func (Code) MarshalJSON() ([]byte, error) { return nil, nil }
+
+// Custom has a JSON marshaler only.
+type Custom struct{ v int }
+
+func (*Custom) MarshalJSON() ([]byte, error) { return nil, nil }
+
+// Text has a text marshaler.
+type Text struct{ v int }
+
+func (Text) MarshalText() ([]byte, error) { return nil, nil }
+
+// Key is not a valid map key.
+type Key struct{ A int }
+-- want --
+payloads:
+  Payment:
+    $ref: '#/components/schemas/Payment'
+messages:
+  Payment (headers):
+    $ref: '#/components/schemas/PaymentHeaders'
+components:
+  Payment:
+    type: object
+    description: Payment is a message with headers.
+    properties:
+      id:
+        type: string
+        format: uuid
+      amount:
+        type: number
+      fee:
+        type: string
+      money:
+        type: string
+        pattern: ^\d+\.\d{2}$
+        x-unit: EUR
+      code:
+        type: string
+        description: Code has a type directive, so its marshaler is not consulted.
+        pattern: ^[A-Z]{3}$
+      custom:
+        description: Custom has a JSON marshaler only.
+      text:
+        type: string
+        description: Text has a text marshaler.
+      err: {}
+      ch: {}
+      by_key:
+        type: object
+        additionalProperties:
+          type: string
+      by_text:
+        type: object
+        additionalProperties:
+          type: string
+      cplx: {}
+    required:
+      - id
+      - amount
+      - fee
+      - money
+      - code
+      - custom
+      - text
+      - err
+      - ch
+      - by_key
+      - by_text
+      - cplx
+    x-go-type: example.com/x/m.Payment
+  PaymentHeaders:
+    type: object
+    description: PaymentHeaders are NATS headers.
+    properties:
+      X-Trace:
+        type: string
+      X-Multi:
+        type: array
+        items:
+          type: string
+      X-Count:
+        type: integer
+        format: int64
+    required:
+      - X-Trace
+      - X-Multi
+      - X-Count
+    x-go-type: example.com/x/m.PaymentHeaders
+diagnostics:
+  - 'm/m.go:20:2: warning AG4002: interface type interface{Error() string} is mapped to {} (any value)'
+  - 'm/m.go:21:2: error AG4001: type chan int cannot be encoded as JSON'
+  - 'm/m.go:22:2: error AG4004: unsupported map key type example.com/x/m.Key'
+  - 'm/m.go:24:2: error AG4001: type complex128 cannot be encoded as JSON'
+  - 'm/m.go:31:2: warning AG4007: header "X-Count" of PaymentHeaders is not string-valued (NATS headers are strings)'
+  - 'm/m.go:46:6: warning AG4003: type example.com/x/m.Custom implements json.Marshaler; schema is {}'

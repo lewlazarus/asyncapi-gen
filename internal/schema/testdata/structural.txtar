@@ -1,0 +1,344 @@
+SM-10 basic types, SM-11 json tags and embedding, SM-12, SM-35 default
+policy, SM-40/41 nullability, SM-20 built-ins, AN-31 descriptions.
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+-- payloads --
+Basics
+Tags
+Outer
+Empty
+Builtins
+-- m/m.go --
+package m
+
+import (
+	"encoding/json"
+	"time"
+)
+
+// Basics covers SM-10.
+type Basics struct {
+	B    bool
+	S    string
+	I    int
+	I8   int8
+	I16  int16
+	I32  int32
+	I64  int64
+	U    uint
+	U8   uint8
+	U16  uint16
+	U32  uint32
+	U64  uint64
+	F32  float32
+	F64  float64
+	Raw  []byte
+	Arr  [3]string
+	BArr [4]byte
+	List []int
+	Map  map[string]bool
+	IMap map[int]string
+	Any  any
+	Anon struct {
+		X int `json:"x"`
+	}
+}
+
+// Tags covers SM-11 and SM-35/40.
+type Tags struct {
+	// Name has a doc comment.
+	Name     string `json:"name"`
+	Line     string `json:"line"` // Line has a line comment.
+	Skip     string `json:"-"`
+	Dash     string `json:"-,"`
+	Opt      string `json:"opt,omitempty"`
+	Zero     int    `json:"zero,omitzero"`
+	Ptr      *string
+	PtrOpt   *string `json:"ptr_opt,omitempty"`
+	Num      int     `json:"num,string"`
+	Flag     bool    `json:",string"`
+	NoTag    int
+	internal string
+	Slice    []string `json:"slice"`
+}
+
+// Base is embedded.
+type Base struct {
+	ID   string `json:"id"`
+	Kind string `json:"kind"`
+}
+
+// Other is embedded too.
+type Other struct {
+	Kind string `json:"kind"`
+	Note string
+}
+
+type hidden struct {
+	Hidden string `json:"hidden"`
+}
+
+// Outer flattens embedded structs: Kind is ambiguous and dropped,
+// Base is flattened at its position, hidden (unexported) is flattened too.
+type Outer struct {
+	First string `json:"first"`
+	Base
+	*Other
+	hidden
+	Named Base `json:"named"`
+	Last  string
+}
+
+// Empty has no exported fields (SM-12).
+type Empty struct {
+	x int
+}
+
+// Builtins covers SM-20.
+type Builtins struct {
+	At  time.Time        `json:"at"`
+	Dur time.Duration    `json:"dur"`
+	Raw json.RawMessage  `json:"raw"`
+	Num json.Number      `json:"num"`
+	Opt *time.Time       `json:"opt,omitempty"`
+	Nil *json.RawMessage `json:"nil"`
+}
+-- want --
+payloads:
+  Basics:
+    $ref: '#/components/schemas/Basics'
+  Tags:
+    $ref: '#/components/schemas/Tags'
+  Outer:
+    $ref: '#/components/schemas/Outer'
+  Empty:
+    $ref: '#/components/schemas/Empty'
+  Builtins:
+    $ref: '#/components/schemas/Builtins'
+components:
+  Base:
+    type: object
+    description: Base is embedded.
+    properties:
+      id:
+        type: string
+      kind:
+        type: string
+    required:
+      - id
+      - kind
+    x-go-type: example.com/x/m.Base
+  Basics:
+    type: object
+    description: Basics covers SM-10.
+    properties:
+      B:
+        type: boolean
+      S:
+        type: string
+      I:
+        type: integer
+        format: int64
+      I8:
+        type: integer
+        format: int32
+      I16:
+        type: integer
+        format: int32
+      I32:
+        type: integer
+        format: int32
+      I64:
+        type: integer
+        format: int64
+      U:
+        type: integer
+        format: int64
+        minimum: 0
+      U8:
+        type: integer
+        format: int32
+        minimum: 0
+      U16:
+        type: integer
+        format: int32
+        minimum: 0
+      U32:
+        type: integer
+        format: int32
+        minimum: 0
+      U64:
+        type: integer
+        format: int64
+        minimum: 0
+      F32:
+        type: number
+        format: float
+      F64:
+        type: number
+        format: double
+      Raw:
+        type: string
+        contentEncoding: base64
+      Arr:
+        type: array
+        items:
+          type: string
+        minItems: 3
+        maxItems: 3
+      BArr:
+        type: array
+        items:
+          type: integer
+          format: int32
+          minimum: 0
+        minItems: 4
+        maxItems: 4
+      List:
+        type: array
+        items:
+          type: integer
+          format: int64
+      Map:
+        type: object
+        additionalProperties:
+          type: boolean
+      IMap:
+        type: object
+        additionalProperties:
+          type: string
+      Any: {}
+      Anon:
+        type: object
+        properties:
+          x:
+            type: integer
+            format: int64
+        required:
+          - x
+    required:
+      - B
+      - S
+      - I
+      - I8
+      - I16
+      - I32
+      - I64
+      - U
+      - U8
+      - U16
+      - U32
+      - U64
+      - F32
+      - F64
+      - Raw
+      - Arr
+      - BArr
+      - List
+      - Map
+      - IMap
+      - Any
+      - Anon
+    x-go-type: example.com/x/m.Basics
+  Builtins:
+    type: object
+    description: Builtins covers SM-20.
+    properties:
+      at:
+        type: string
+        format: date-time
+      dur:
+        type: integer
+        format: int64
+        description: Duration in nanoseconds.
+      raw: {}
+      num:
+        type: number
+      opt:
+        type: string
+        format: date-time
+      nil: {}
+    required:
+      - at
+      - dur
+      - raw
+      - num
+      - nil
+    x-go-type: example.com/x/m.Builtins
+  Empty:
+    type: object
+    description: Empty has no exported fields (SM-12).
+    x-go-type: example.com/x/m.Empty
+  Outer:
+    type: object
+    description: |-
+      Outer flattens embedded structs: Kind is ambiguous and dropped,
+      Base is flattened at its position, hidden (unexported) is flattened too.
+    properties:
+      first:
+        type: string
+      id:
+        type: string
+      Note:
+        type: string
+      hidden:
+        type: string
+      named:
+        $ref: '#/components/schemas/Base'
+      Last:
+        type: string
+    required:
+      - first
+      - id
+      - Note
+      - hidden
+      - named
+      - Last
+    x-go-type: example.com/x/m.Outer
+  Tags:
+    type: object
+    description: Tags covers SM-11 and SM-35/40.
+    properties:
+      name:
+        type: string
+        description: Name has a doc comment.
+      line:
+        type: string
+        description: Line has a line comment.
+      '-':
+        type: string
+      opt:
+        type: string
+      zero:
+        type: integer
+        format: int64
+      Ptr:
+        type:
+          - string
+          - "null"
+      ptr_opt:
+        type: string
+      num:
+        type: string
+      Flag:
+        type: string
+      NoTag:
+        type: integer
+        format: int64
+      slice:
+        type: array
+        items:
+          type: string
+    required:
+      - name
+      - line
+      - '-'
+      - Ptr
+      - num
+      - Flag
+      - NoTag
+      - slice
+    x-go-type: example.com/x/m.Tags

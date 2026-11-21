@@ -1,0 +1,236 @@
+SM-50..54 components, recursion, generics, SM-54 allOf wrapping,
+OUT-41/42 naming and collisions, AG4005.
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+-- payloads --
+Node
+PageOfUser
+Mixed
+-- m/m.go --
+package m
+
+import (
+	"example.com/x/a"
+	"example.com/x/b"
+)
+
+// Node is recursive.
+type Node struct {
+	Value    string  `json:"value"`
+	Children []*Node `json:"children"`
+	Parent   *Node   `json:"parent"`
+	// Next has a description, so its $ref is wrapped in allOf.
+	Next *Node `json:"next,omitempty"`
+}
+
+// User is a user.
+type User struct {
+	ID string `json:"id"`
+}
+
+// Page is generic.
+type Page[T any] struct {
+	Items []T `json:"items"`
+	Total int `json:"total"`
+}
+
+// PageOfUser instantiates Page.
+type PageOfUser struct {
+	Page Page[User]          `json:"page"`
+	Map  Page[map[string]int] `json:"map"`
+}
+
+// Mixed uses colliding type names.
+type Mixed struct {
+	A     a.Item  `json:"a"`
+	B     b.Item  `json:"b"`
+	Named a.Thing `json:"named"`
+	Clash b.Clash `json:"clash"`
+	Other a.Clash `json:"other"`
+}
+-- a/a.go --
+package a
+
+// Item from a.
+type Item struct{ X int }
+
+// Thing has an explicit name.
+//
+//asyncapi:name Item
+type Thing struct{ Y int }
+
+// Clash from a.
+//
+//asyncapi:name Clash
+type Clash struct{ Z int }
+-- b/b.go --
+package b
+
+// Item from b.
+type Item struct{ X string }
+
+// Clash from b.
+//
+//asyncapi:name Clash
+type Clash struct{ Z string }
+-- want --
+payloads:
+  Node:
+    $ref: '#/components/schemas/Node'
+  PageOfUser:
+    $ref: '#/components/schemas/PageOfUser'
+  Mixed:
+    $ref: '#/components/schemas/Mixed'
+components:
+  Clash:
+    type: object
+    description: Clash from b.
+    properties:
+      Z:
+        type: string
+    required:
+      - Z
+    x-go-type: example.com/x/b.Clash
+  Clash:
+    type: object
+    description: Clash from a.
+    properties:
+      Z:
+        type: integer
+        format: int64
+    required:
+      - Z
+    x-go-type: example.com/x/a.Clash
+  Item:
+    type: object
+    description: Thing has an explicit name.
+    properties:
+      Y:
+        type: integer
+        format: int64
+    required:
+      - Y
+    x-go-type: example.com/x/a.Thing
+  Mixed:
+    type: object
+    description: Mixed uses colliding type names.
+    properties:
+      a:
+        $ref: '#/components/schemas/a.Item'
+      b:
+        $ref: '#/components/schemas/b.Item'
+      named:
+        $ref: '#/components/schemas/Item'
+      clash:
+        $ref: '#/components/schemas/Clash'
+      other:
+        $ref: '#/components/schemas/Clash'
+    required:
+      - a
+      - b
+      - named
+      - clash
+      - other
+    x-go-type: example.com/x/m.Mixed
+  Node:
+    type: object
+    description: Node is recursive.
+    properties:
+      value:
+        type: string
+      children:
+        type: array
+        items:
+          $ref: '#/components/schemas/Node'
+      parent:
+        oneOf:
+          - $ref: '#/components/schemas/Node'
+          - type: "null"
+      next:
+        description: Next has a description, so its $ref is wrapped in allOf.
+        allOf:
+          - $ref: '#/components/schemas/Node'
+    required:
+      - value
+      - children
+      - parent
+    x-go-type: example.com/x/m.Node
+  PageOfUser:
+    type: object
+    description: PageOfUser instantiates Page.
+    properties:
+      page:
+        $ref: '#/components/schemas/Page_User'
+      map:
+        $ref: '#/components/schemas/Page_Map_string_int'
+    required:
+      - page
+      - map
+    x-go-type: example.com/x/m.PageOfUser
+  Page_Map_string_int:
+    type: object
+    description: Page is generic.
+    properties:
+      items:
+        type: array
+        items:
+          type: object
+          additionalProperties:
+            type: integer
+            format: int64
+      total:
+        type: integer
+        format: int64
+    required:
+      - items
+      - total
+    x-go-type: example.com/x/m.Page[map[string]int]
+  Page_User:
+    type: object
+    description: Page is generic.
+    properties:
+      items:
+        type: array
+        items:
+          $ref: '#/components/schemas/User'
+      total:
+        type: integer
+        format: int64
+    required:
+      - items
+      - total
+    x-go-type: example.com/x/m.Page[example.com/x/m.User]
+  User:
+    type: object
+    description: User is a user.
+    properties:
+      id:
+        type: string
+    required:
+      - id
+    x-go-type: example.com/x/m.User
+  a.Item:
+    type: object
+    description: Item from a.
+    properties:
+      X:
+        type: integer
+        format: int64
+    required:
+      - X
+    x-go-type: example.com/x/a.Item
+  b.Item:
+    type: object
+    description: Item from b.
+    properties:
+      X:
+        type: string
+    required:
+      - X
+    x-go-type: example.com/x/b.Item
+diagnostics:
+  - 'a/a.go:14:6: error AG4005: component name "Clash" is used by several types: example.com/x/a.Clash, example.com/x/b.Clash'
+  - 'b/b.go:9:6: error AG4005: component name "Clash" is used by several types: example.com/x/a.Clash, example.com/x/b.Clash'

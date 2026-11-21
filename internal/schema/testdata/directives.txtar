@@ -1,0 +1,159 @@
+Field and type directives (01 §5.2-5.4), AN-41/AG4006, examples placement.
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+-- payloads --
+Event
+Tick
+-- m/m.go --
+package m
+
+// Event is a message.
+//
+//asyncapi:example {"email":"a@b.c","count":2}
+type Event struct {
+	//asyncapi:format email
+	//asyncapi:pattern ^.+@.+$
+	//asyncapi:minLength 3
+	//asyncapi:maxLength 254
+	//asyncapi:example "a@b.c"
+	Email string `json:"email"`
+	//asyncapi:minimum 1
+	//asyncapi:maximum 10
+	//asyncapi:exclusiveMinimum 0
+	//asyncapi:default 1
+	//asyncapi:deprecated
+	Count int `json:"count"`
+	//asyncapi:minItems 1
+	//asyncapi:maxItems 5
+	Tags []string `json:"tags"`
+	//asyncapi:required
+	Opt string `json:"opt,omitempty"`
+	//asyncapi:optional
+	Req string `json:"req"`
+	//asyncapi:ignore
+	Ignored string `json:"ignored"`
+	//asyncapi:nullable
+	Nul string `json:"nul"`
+	//asyncapi:type string
+	Typed int `json:"typed"`
+	//asyncapi:minLength 1
+	Wrong int `json:"wrong"`
+	// Meta is described.
+	//asyncapi:deprecated
+	Meta Meta `json:"meta"`
+	ID   ID   `json:"id"`
+}
+
+// Meta is not a message; its type example goes to the schema.
+//
+//asyncapi:example {"k":"v"}
+//asyncapi:deprecated
+type Meta struct {
+	K string `json:"k"`
+}
+
+// ID is an inlined named type with keywords.
+//
+//asyncapi:format uuid
+//asyncapi:example "0b7c..."
+type ID string
+
+// Tick is a non-struct message payload.
+//
+//asyncapi:minimum 0
+//asyncapi:example 5
+type Tick int64
+-- want --
+payloads:
+  Event:
+    $ref: '#/components/schemas/Event'
+  Tick:
+    type: integer
+    format: int64
+    description: Tick is a non-struct message payload.
+    minimum: 0
+messages:
+  Event (message examples):
+    - email: a@b.c
+      count: 2
+  Tick (message examples):
+    - 5
+components:
+  Event:
+    type: object
+    description: Event is a message.
+    properties:
+      email:
+        type: string
+        format: email
+        minLength: 3
+        maxLength: 254
+        pattern: ^.+@.+$
+        examples:
+          - a@b.c
+      count:
+        type: integer
+        format: int64
+        default: 1
+        minimum: 1
+        exclusiveMinimum: 0
+        maximum: 10
+        deprecated: true
+      tags:
+        type: array
+        items:
+          type: string
+        minItems: 1
+        maxItems: 5
+      opt:
+        type: string
+      req:
+        type: string
+      nul:
+        type:
+          - string
+          - "null"
+      typed:
+        type: string
+      wrong:
+        type: integer
+        format: int64
+      meta:
+        description: Meta is described.
+        allOf:
+          - $ref: '#/components/schemas/Meta'
+        deprecated: true
+      id:
+        type: string
+        format: uuid
+        description: ID is an inlined named type with keywords.
+        examples:
+          - 0b7c...
+    required:
+      - email
+      - count
+      - tags
+      - opt
+      - nul
+      - typed
+      - wrong
+      - meta
+      - id
+    x-go-type: example.com/x/m.Event
+  Meta:
+    type: object
+    description: Meta is not a message; its type example goes to the schema.
+    properties:
+      k:
+        type: string
+    required:
+      - k
+    deprecated: true
+    examples:
+      - k: v
+    x-go-type: example.com/x/m.Meta
+diagnostics:
+  - 'm/m.go:32:2: error AG4006: "asyncapi:minLength" does not apply to a schema of type integer'

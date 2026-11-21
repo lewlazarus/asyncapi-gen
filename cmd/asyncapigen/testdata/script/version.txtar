@@ -1,0 +1,5 @@
+# version prints tool and AsyncAPI versions (05-cli).
+exec asyncapigen version
+stdout '^asyncapigen '
+stdout '^asyncapi: 3.0.0$'
+! stderr .

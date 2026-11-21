@@ -1,0 +1,42 @@
+SM-70: headers must be a struct (AG4009); unresolvable headers (AG3004).
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+-- payloads --
+A
+B
+-- m/m.go --
+package m
+
+// A has non-struct headers.
+//
+//asyncapi:headers H
+type A struct{}
+
+// H is not a struct.
+type H map[string]string
+
+// B references unknown headers.
+//
+//asyncapi:headers Nope
+type B struct{}
+-- want --
+payloads:
+  A:
+    $ref: '#/components/schemas/A'
+  B:
+    $ref: '#/components/schemas/B'
+components:
+  A:
+    type: object
+    description: A has non-struct headers.
+    x-go-type: example.com/x/m.A
+  B:
+    type: object
+    description: B references unknown headers.
+    x-go-type: example.com/x/m.B
+diagnostics:
+  - 'm/m.go:5:1: error AG4009: headers type H must be a struct, got map[string]string'
+  - 'm/m.go:13:1: error AG3004: cannot resolve Nope: Nope not declared in package example.com/x/m'

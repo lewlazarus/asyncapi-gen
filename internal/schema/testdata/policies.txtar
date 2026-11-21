@@ -1,0 +1,71 @@
+SM-35 required: all, SM-40 nullableCollections, enums disabled.
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+-- asyncapigen.yaml --
+version: 1
+schema:
+  required: all
+  nullableCollections: true
+  enums: false
+services:
+  - name: s
+    packages: ["./m"]
+-- payloads --
+P
+-- m/m.go --
+package m
+
+// P covers policies.
+type P struct {
+	A []string        `json:"a"`
+	B map[string]int  `json:"b"`
+	C []string        `json:"c,omitempty"`
+	S State           `json:"s"`
+	//asyncapi:optional
+	D string `json:"d"`
+}
+
+// State would be an enum, but enums are disabled.
+type State string
+
+const On State = "on"
+-- want --
+payloads:
+  P:
+    $ref: '#/components/schemas/P'
+components:
+  P:
+    type: object
+    description: P covers policies.
+    properties:
+      a:
+        type:
+          - array
+          - "null"
+        items:
+          type: string
+      b:
+        type:
+          - object
+          - "null"
+        additionalProperties:
+          type: integer
+          format: int64
+      c:
+        type: array
+        items:
+          type: string
+      s:
+        type: string
+        description: State would be an enum, but enums are disabled.
+      d:
+        type: string
+    required:
+      - a
+      - b
+      - c
+      - s
+    x-go-type: example.com/x/m.P

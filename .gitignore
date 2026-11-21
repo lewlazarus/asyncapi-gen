@@ -1,0 +1,13 @@
+# IDEs
+.idea/
+.vscode/
+
+# Build output
+/dist/
+/asyncapigen
+*.exe
+
+# Go test artifacts
+*.test
+*.out
+coverage.*

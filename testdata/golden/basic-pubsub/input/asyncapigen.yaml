@@ -1,0 +1,20 @@
+version: 1
+
+defaults:
+  servers:
+    local:
+      host: localhost:4222
+      protocol: nats
+      description: Local development NATS server
+
+services:
+  - name: users
+    packages: ["./services/users/..."]
+    info:
+      title: Users Service
+      version: 1.0.0
+  - name: billing
+    packages: ["./services/billing/..."]
+    info:
+      title: Billing Service
+      version: 1.0.0

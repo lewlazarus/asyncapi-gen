@@ -1,0 +1,46 @@
+# Load + resolve diagnostics reach the CLI with positions (M2).
+! exec asyncapigen generate
+stderr 'svc/svc.go:11:1: error AG3004: cannot resolve events.Missing: Missing not declared in package example.com/x/events'
+stderr 'svc/svc.go:14:1: error AG3016: subjects.Fn is a func; an address reference must name a package-level const or var'
+stderr 'svc/svc.go:18:1: error AG3001: operation has no "asyncapi:message" directive'
+stderr 'svc/svc.go:19:1: error AG2002: unknown directive "asyncapi:mesage"'
+stderr '4 diagnostics \(4 errors, 0 warnings\)'
+
+-- go.mod --
+module example.com/x
+
+go 1.27
+-- asyncapigen.yaml --
+version: 1
+services:
+  - name: users
+    packages: ["./svc"]
+-- events/events.go --
+package events
+
+type UserCreated struct{}
+-- subjects/subjects.go --
+package subjects
+
+func Fn() {}
+-- svc/svc.go --
+package svc
+
+import (
+	"example.com/x/events"
+	"example.com/x/subjects"
+)
+
+var _ = subjects.Fn
+
+//asyncapi:operation send users.created
+//asyncapi:message events.Missing
+func A(events.UserCreated) {}
+
+//asyncapi:operation send @subjects.Fn
+//asyncapi:message events.UserCreated
+func B() {}
+
+//asyncapi:operation send other
+//asyncapi:mesage events.UserCreated
+func C() {}
