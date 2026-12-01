@@ -1,0 +1,10 @@
+asyncapi-gen
+Copyright 2026 The asyncapi-gen Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes third-party software under their own licenses, listed with their
+license texts in THIRD_PARTY_NOTICES.md. The binary also embeds the official
+AsyncAPI 3.0.0 JSON Schema, Copyright The AsyncAPI Initiative contributors,
+licensed under the Apache License, Version 2.0; see
+internal/validate/schemas/NOTICE.
