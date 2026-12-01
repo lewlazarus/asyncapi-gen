@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
 )
 
 func params(names ...string) []directive.Directive {

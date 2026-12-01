@@ -1,4 +1,4 @@
-// Package diag defines diagnostics reported by asyncapigen and their printers.
+// Package diag defines diagnostics reported by asyncapi-gen and their printers.
 package diag
 
 import (

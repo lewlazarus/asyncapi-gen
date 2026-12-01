@@ -5,7 +5,7 @@ AG3009, AG3010, AG3011, AG3012, AG3019, AG3020, AG3021, AG1009.
 module example.com/x
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 services:
   - name: a
@@ -139,4 +139,4 @@ a/a.go:74:1: warning AG3021: printf verb #2 in address "a.%s.%s" has no "asyncap
 a/a.go:81:1: error AG3008: "asyncapi:operation" has more "asyncapi:param" directives than printf verbs in "one.%s"
 a/a.go:87:1: error AG3012: types example.com/x/a.Tick and example.com/x/a/b.Tick both produce message "Tick"
 	hint: add a //asyncapi:name directive to one of the types
-asyncapigen.yaml:3:5: error AG1009: server "kafka" uses protocol "kafka", which has no binding; supported: nats
+asyncapi-gen.yaml:3:5: error AG1009: server "kafka" uses protocol "kafka", which has no binding; supported: nats

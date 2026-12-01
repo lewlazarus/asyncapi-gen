@@ -1,9 +1,9 @@
 # validate checks arbitrary files against AsyncAPI 3.0.0 (exit 1 if invalid).
-exec asyncapigen validate good.yaml good.json
+exec asyncapi-gen validate good.yaml good.json
 stderr '^valid good.yaml$'
 stderr '^valid good.json$'
 
-! exec asyncapigen validate good.yaml bad.yaml missing.yaml notyaml.yaml
+! exec asyncapi-gen validate good.yaml bad.yaml missing.yaml notyaml.yaml
 stderr '^valid good.yaml$'
 stderr 'bad.yaml: error AG5006: not a valid AsyncAPI 3.0.0 document'
 stderr 'at /operations/o/action'
@@ -12,7 +12,7 @@ stderr 'notyaml.yaml: error AG5006: cannot parse'
 stderr '3 diagnostics \(3 errors, 0 warnings\)'
 
 # No config file is needed.
-! exists asyncapigen.yaml
+! exists asyncapi-gen.yaml
 
 -- good.yaml --
 asyncapi: 3.0.0

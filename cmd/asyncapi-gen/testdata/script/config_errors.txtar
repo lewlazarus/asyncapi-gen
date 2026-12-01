@@ -1,15 +1,15 @@
 # Config errors are all reported, sorted, with positions (DG-01, DG-03).
-! exec asyncapigen generate
-stderr 'asyncapigen.yaml:3:11: error AG1004: invalid directive prefix "Async-API"'
-stderr 'asyncapigen.yaml:6:11: error AG1006: invalid service name "Users"'
+! exec asyncapi-gen generate
+stderr 'asyncapi-gen.yaml:3:11: error AG1004: invalid directive prefix "Async-API"'
+stderr 'asyncapi-gen.yaml:6:11: error AG1006: invalid service name "Users"'
 stderr '2 diagnostics \(2 errors, 0 warnings\)'
 
 # JSON diagnostics.
-! exec asyncapigen --diagnostics json generate
+! exec asyncapi-gen --diagnostics json generate
 stderr '"code": "AG1004"'
 stderr '"line": 3'
 
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 annotations:
   prefix: Async-API

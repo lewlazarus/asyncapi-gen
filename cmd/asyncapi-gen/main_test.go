@@ -9,12 +9,12 @@ import (
 
 	"github.com/rogpeppe/go-internal/testscript"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
 )
 
 func TestMain(m *testing.M) {
 	testscript.Main(m, map[string]func(){
-		"asyncapigen": func() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) },
+		"asyncapi-gen": func() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) },
 	})
 }
 

@@ -5,8 +5,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
 )
 
 // verbMark stands for a printf verb while converting (never valid in input).

@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
 )
 
 // QualIdent is a parsed TypeRef or ValueRef. Exactly one form

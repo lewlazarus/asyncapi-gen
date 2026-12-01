@@ -4,7 +4,7 @@ SM-35 required: none.
 module example.com/x
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 schema:
   required: none

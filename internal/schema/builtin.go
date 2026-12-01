@@ -8,8 +8,8 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/lewlazarus/asyncapigen/internal/config"
-	"github.com/lewlazarus/asyncapigen/internal/model"
+	"github.com/lewlazarus/asyncapi-gen/internal/config"
+	"github.com/lewlazarus/asyncapi-gen/internal/model"
 )
 
 // builtin returns the built-in override for a type, or nil.

@@ -12,9 +12,9 @@ import (
 	"golang.org/x/tools/go/packages"
 )
 
-const initUsage = `Usage: asyncapigen init
+const initUsage = `Usage: asyncapi-gen init
 
-Writes a starter asyncapigen.yaml (or the file given by --config) with one
+Writes a starter asyncapi-gen.yaml (or the file given by --config) with one
 service per main package under ./cmd/* or ./services/*. An existing file is
 never overwritten.
 `
@@ -52,7 +52,7 @@ func (a *app) init(args []string) int {
 		return exitInternal
 	}
 	fmt.Fprintf(a.stderr, "wrote %s with %d service(s)\n", a.g.config, len(services))
-	fmt.Fprintf(a.stderr, "next: annotate your code, then run `asyncapigen generate`\n")
+	fmt.Fprintf(a.stderr, "next: annotate your code, then run `asyncapi-gen generate`\n")
 	return exitOK
 }
 
@@ -112,7 +112,7 @@ func serviceName(dir string) string {
 
 func starterConfig(services []initService) string {
 	var b strings.Builder
-	b.WriteString(`# asyncapigen configuration. Reference: docs/spec/04-config.md
+	b.WriteString(`# asyncapi-gen configuration. Reference: docs/spec/04-config.md
 version: 1
 
 # Directive prefix: //asyncapi:operation, //asyncapi:message, ...

@@ -1,16 +1,16 @@
 # Unknown --service is a usage error (exit 3).
-! exec asyncapigen generate --service nope
+! exec asyncapi-gen generate --service nope
 stderr 'unknown service\(s\): nope'
 
 # --stdout needs exactly one service.
-! exec asyncapigen generate --stdout
+! exec asyncapi-gen generate --stdout
 stderr '--stdout requires exactly one service \(got 2\)'
 
 # Flag overrides are validated like config values.
-! exec asyncapigen generate --prefix go
+! exec asyncapi-gen generate --prefix go
 stderr 'error AG1005: directive prefix "go" is reserved'
 
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 services:
   - name: users

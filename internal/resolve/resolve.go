@@ -11,9 +11,9 @@ import (
 
 	"golang.org/x/tools/go/packages"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
-	"github.com/lewlazarus/asyncapigen/internal/loader"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/loader"
 )
 
 // Site is where a reference is written: the file (for its imports), the

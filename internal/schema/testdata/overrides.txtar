@@ -5,7 +5,7 @@ refine them), unknown ones are copied verbatim in their original order.
 module example.com/x
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 schema:
   typeOverrides:

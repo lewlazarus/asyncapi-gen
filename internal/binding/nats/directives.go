@@ -4,7 +4,7 @@ package nats
 import (
 	"fmt"
 
-	"github.com/lewlazarus/asyncapigen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
 )
 
 // Directive names contributed by the NATS binding.

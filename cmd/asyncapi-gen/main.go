@@ -1,4 +1,4 @@
-// Command asyncapigen generates AsyncAPI 3.0.0 documents from annotated Go code.
+// Command asyncapi-gen generates AsyncAPI 3.0.0 documents from annotated Go code.
 package main
 
 import (

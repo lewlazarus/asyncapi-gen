@@ -1,4 +1,4 @@
-module github.com/lewlazarus/asyncapigen
+module github.com/lewlazarus/asyncapi-gen
 
 go 1.27
 

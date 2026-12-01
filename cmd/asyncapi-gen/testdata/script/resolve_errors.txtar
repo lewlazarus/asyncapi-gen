@@ -1,5 +1,5 @@
 # Load + resolve diagnostics reach the CLI with positions (M2).
-! exec asyncapigen generate
+! exec asyncapi-gen generate
 stderr 'svc/svc.go:11:1: error AG3004: cannot resolve events.Missing: Missing not declared in package example.com/x/events'
 stderr 'svc/svc.go:14:1: error AG3016: subjects.Fn is a func; an address reference must name a package-level const or var'
 stderr 'svc/svc.go:18:1: error AG3001: operation has no "asyncapi:message" directive'
@@ -10,7 +10,7 @@ stderr '4 diagnostics \(4 errors, 0 warnings\)'
 module example.com/x
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 services:
   - name: users

@@ -16,10 +16,10 @@ import (
 	"runtime/debug"
 	"strings"
 
-	"github.com/lewlazarus/asyncapigen/internal/config"
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/generate"
-	validatepkg "github.com/lewlazarus/asyncapigen/internal/validate"
+	"github.com/lewlazarus/asyncapi-gen/internal/config"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/generate"
+	validatepkg "github.com/lewlazarus/asyncapi-gen/internal/validate"
 )
 
 // Exit codes (05-cli).
@@ -37,22 +37,22 @@ var version, commit string
 // asyncAPIVersion is the only AsyncAPI version produced (D5).
 const asyncAPIVersion = "3.0.0"
 
-const usage = `Usage: asyncapigen [global flags] <command> [flags] [args]
+const usage = `Usage: asyncapi-gen [global flags] <command> [flags] [args]
 
 Commands:
   generate    generate AsyncAPI documents and write them
   check       verify that generated documents on disk are up to date
   validate    validate AsyncAPI 3.0.0 files against the official schema
-  init        write a starter asyncapigen.yaml
+  init        write a starter asyncapi-gen.yaml
   version     print version information
 
 Global flags:
-  -c, --config <path>          config file (default ./asyncapigen.yaml)
+  -c, --config <path>          config file (default ./asyncapi-gen.yaml)
       --diagnostics text|json  diagnostic output format (default text)
       --strict                 treat warnings as errors
       --max-diagnostics <n>    print at most n diagnostics (default 100)
 
-Run 'asyncapigen <command> -h' for command flags.
+Run 'asyncapi-gen <command> -h' for command flags.
 `
 
 // globals are the global flags (05-cli).
@@ -76,7 +76,7 @@ var errUsage = errors.New("usage error")
 func run(args []string, stdout, stderr io.Writer) int {
 	a := &app{stdout: stdout, stderr: stderr}
 
-	fs := newFlagSet("asyncapigen", stderr, usage)
+	fs := newFlagSet("asyncapi-gen", stderr, usage)
 	fs.StringVar(&a.g.config, "config", config.FileName, "")
 	fs.StringVar(&a.g.config, "c", config.FileName, "")
 	fs.StringVar(&a.g.diagnostics, "diagnostics", "text", "")
@@ -141,7 +141,7 @@ type genFlags struct {
 	stdout   bool
 }
 
-const generateUsage = `Usage: asyncapigen generate [flags]
+const generateUsage = `Usage: asyncapi-gen generate [flags]
 
 Flags:
   -s, --service <name>      only generate this service (repeatable; default all)
@@ -152,7 +152,7 @@ Flags:
       --stdout              write to stdout instead of files (exactly one service)
 `
 
-const checkUsage = `Usage: asyncapigen check [flags]
+const checkUsage = `Usage: asyncapi-gen check [flags]
 
 Flags:
   -s, --service <name>      only check this service (repeatable; default all)
@@ -325,12 +325,12 @@ func (a *app) check(args []string) int {
 		switch {
 		case errors.Is(err, fs.ErrNotExist):
 			problems.Add(diag.New(diag.CheckMissing, diag.Pos{File: rel}, "%s is missing", rel).
-				WithService(r.Service).WithHint("run `asyncapigen generate`"))
+				WithService(r.Service).WithHint("run `asyncapi-gen generate`"))
 		case err != nil:
 			problems.Add(diag.New(diag.CheckMissing, diag.Pos{File: rel}, "cannot read %s: %v", rel, err).WithService(r.Service))
 		case !bytes.Equal(old, r.Content):
 			problems.Add(diag.New(diag.CheckOutOfDate, diag.Pos{File: rel}, "%s is out of date", rel).
-				WithService(r.Service).WithHint("run `asyncapigen generate`"))
+				WithService(r.Service).WithHint("run `asyncapi-gen generate`"))
 			fmt.Fprint(a.stdout, limitLines(string(diff.Diff(rel+" (on disk)", old, rel+" (generated)", r.Content)), maxDiffLines))
 		default:
 			fmt.Fprintf(a.stderr, "up to date %s\n", rel)
@@ -374,7 +374,7 @@ func unwrapPath(err error) error {
 }
 
 func (a *app) validate(args []string) int {
-	flags := newFlagSet("validate", a.stderr, "Usage: asyncapigen validate <file>...\n")
+	flags := newFlagSet("validate", a.stderr, "Usage: asyncapi-gen validate <file>...\n")
 	if err := flags.Parse(args); err != nil {
 		return flagExit(err)
 	}
@@ -421,7 +421,7 @@ func (a *app) validate(args []string) int {
 }
 
 func (a *app) version(args []string) int {
-	fs := newFlagSet("version", a.stderr, "Usage: asyncapigen version\n")
+	fs := newFlagSet("version", a.stderr, "Usage: asyncapi-gen version\n")
 	if err := fs.Parse(args); err != nil {
 		return flagExit(err)
 	}
@@ -439,7 +439,7 @@ func (a *app) version(args []string) int {
 	if version == "" {
 		version = "(devel)"
 	}
-	fmt.Fprintf(a.stdout, "asyncapigen %s\n", version)
+	fmt.Fprintf(a.stdout, "asyncapi-gen %s\n", version)
 	if commit != "" {
 		fmt.Fprintf(a.stdout, "commit: %s\n", commit)
 	}

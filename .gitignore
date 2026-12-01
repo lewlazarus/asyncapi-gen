@@ -4,7 +4,7 @@
 
 # Build output
 /dist/
-/asyncapigen
+/asyncapi-gen
 *.exe
 
 # Go test artifacts
