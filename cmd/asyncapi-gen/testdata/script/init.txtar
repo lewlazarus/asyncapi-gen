@@ -1,26 +1,26 @@
 # init detects main packages under ./cmd/* and ./services/*.
-exec asyncapigen init
-stderr 'wrote asyncapigen.yaml with 3 service\(s\)'
-grep '^  - name: billing$' asyncapigen.yaml
-grep 'packages: \["./services/billing/..."\]' asyncapigen.yaml
-grep '^  - name: users_api$' asyncapigen.yaml
-grep '^  - name: worker$' asyncapigen.yaml
-! grep 'tools' asyncapigen.yaml
+exec asyncapi-gen init
+stderr 'wrote asyncapi-gen.yaml with 3 service\(s\)'
+grep '^  - name: billing$' asyncapi-gen.yaml
+grep 'packages: \["./services/billing/..."\]' asyncapi-gen.yaml
+grep '^  - name: users_api$' asyncapi-gen.yaml
+grep '^  - name: worker$' asyncapi-gen.yaml
+! grep 'tools' asyncapi-gen.yaml
 
 # The starter config is valid and generates.
-exec asyncapigen generate
+exec asyncapi-gen generate
 stderr 'wrote docs/asyncapi/billing.yaml'
 stderr 'warning AG3013: service "users_api" has no operations'
 
 # init never overwrites.
-! exec asyncapigen init
-stderr 'asyncapigen.yaml already exists; not overwriting it'
+! exec asyncapi-gen init
+stderr 'asyncapi-gen.yaml already exists; not overwriting it'
 
 # Without main packages, a single catch-all service is written.
 cd empty
-exec asyncapigen --config custom.yaml init
+exec asyncapi-gen --config custom.yaml init
 grep '^  - name: app$' custom.yaml
-exec asyncapigen --config custom.yaml generate
+exec asyncapi-gen --config custom.yaml generate
 
 -- go.mod --
 module example.com/shop

@@ -11,13 +11,13 @@ import (
 
 	"github.com/rogpeppe/go-internal/txtar"
 
-	"github.com/lewlazarus/asyncapigen/internal/config"
-	"github.com/lewlazarus/asyncapigen/internal/generate"
+	"github.com/lewlazarus/asyncapi-gen/internal/config"
+	"github.com/lewlazarus/asyncapi-gen/internal/generate"
 )
 
 var update = flag.Bool("update", false, "rewrite the want sections of testdata/*.txtar")
 
-// TestBuild runs testdata/*.txtar: a project (module + asyncapigen.yaml)
+// TestBuild runs testdata/*.txtar: a project (module + asyncapi-gen.yaml)
 // and a "want" section with every generated document followed by the
 // diagnostics.
 func TestBuild(t *testing.T) {

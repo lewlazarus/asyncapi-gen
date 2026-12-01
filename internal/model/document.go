@@ -3,7 +3,7 @@ package model
 import (
 	"encoding/json"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
 )
 
 // Document is one AsyncAPI document (one service).

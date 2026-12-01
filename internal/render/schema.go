@@ -9,7 +9,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/lewlazarus/asyncapigen/internal/model"
+	"github.com/lewlazarus/asyncapi-gen/internal/model"
 )
 
 // SchemaRef returns the JSON pointer of a component schema.

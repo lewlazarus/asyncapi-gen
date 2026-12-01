@@ -5,7 +5,7 @@ import (
 	"go/token"
 	"go/types"
 
-	"github.com/lewlazarus/asyncapigen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
 )
 
 // DocFor returns the doc text of the declaration of obj:

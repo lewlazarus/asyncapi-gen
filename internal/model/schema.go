@@ -5,7 +5,7 @@ package model
 import (
 	"encoding/json"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
 
 	"go.yaml.in/yaml/v3"
 )

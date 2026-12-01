@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/lewlazarus/asyncapigen/internal/config"
-	"github.com/lewlazarus/asyncapigen/internal/generate"
+	"github.com/lewlazarus/asyncapi-gen/internal/config"
+	"github.com/lewlazarus/asyncapi-gen/internal/generate"
 )
 
 var update = flag.Bool("update", false, "rewrite testdata/golden/*/expected")

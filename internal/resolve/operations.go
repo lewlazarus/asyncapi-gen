@@ -3,9 +3,9 @@ package resolve
 import (
 	"go/types"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
-	"github.com/lewlazarus/asyncapigen/internal/loader"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/loader"
 )
 
 // Operation is an operation block whose references are resolved.

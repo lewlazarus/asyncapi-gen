@@ -17,9 +17,9 @@ import (
 
 	"golang.org/x/tools/go/packages"
 
-	"github.com/lewlazarus/asyncapigen/internal/config"
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/config"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
 )
 
 // loadMode loads syntax and type information for the service packages and

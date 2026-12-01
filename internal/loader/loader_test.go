@@ -9,11 +9,11 @@ import (
 
 	"github.com/rogpeppe/go-internal/txtar"
 
-	"github.com/lewlazarus/asyncapigen/internal/binding/nats"
-	"github.com/lewlazarus/asyncapigen/internal/config"
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
-	"github.com/lewlazarus/asyncapigen/internal/loader"
+	"github.com/lewlazarus/asyncapi-gen/internal/binding/nats"
+	"github.com/lewlazarus/asyncapi-gen/internal/config"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/loader"
 )
 
 // Setup writes a txtar archive into a temp dir and loads its config and
@@ -51,7 +51,7 @@ const twoServices = `
 module example.com/shop
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 services:
   - name: users
@@ -175,7 +175,7 @@ func TestLoad_Errors(t *testing.T) {
 module example.com/x
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 services:
   - name: users
@@ -188,7 +188,7 @@ package a
 module example.com/x
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 services:
   - name: users
@@ -201,7 +201,7 @@ package a
 module example.com/x
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 services:
   - name: users
@@ -222,7 +222,7 @@ type T struct{}
 module example.com/x
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 services:
   - name: users
@@ -254,7 +254,7 @@ func TestLoad_SharedTypeOnlyPackageIsFine_CFG11(t *testing.T) {
 module example.com/x
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 services:
   - name: users
@@ -289,7 +289,7 @@ func TestLoad_BuildTags(t *testing.T) {
 module example.com/x
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 load:
   tags: [integration]
@@ -325,7 +325,7 @@ func TestLoad_BodyStrippingHasNoFalseErrors(t *testing.T) {
 module example.com/x
 
 go 1.27
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 services:
   - name: users

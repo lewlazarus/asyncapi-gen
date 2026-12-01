@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
 )
 
 // DeclKind is the kind of declaration a Group is attached to.

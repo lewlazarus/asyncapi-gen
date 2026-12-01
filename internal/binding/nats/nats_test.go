@@ -3,8 +3,8 @@ package nats
 import (
 	"testing"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
 )
 
 func TestValidateAddress(t *testing.T) {

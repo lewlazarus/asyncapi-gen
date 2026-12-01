@@ -1,4 +1,4 @@
-// Package config loads and validates asyncapigen.yaml.
+// Package config loads and validates asyncapi-gen.yaml.
 package config
 
 import (
@@ -16,11 +16,11 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
 )
 
 // FileName is the default config file name.
-const FileName = "asyncapigen.yaml"
+const FileName = "asyncapi-gen.yaml"
 
 // Defaults (04-config).
 const (
@@ -185,7 +185,7 @@ func Load(path string, ov Overrides) (*Config, diag.List) {
 		d := diag.New(diag.ConfigNotFound, diag.Pos{}, "cannot read config file %s: %v", path, unwrapPathErr(err))
 		if errors.Is(err, fs.ErrNotExist) {
 			d = diag.New(diag.ConfigNotFound, diag.Pos{}, "config file %s not found", path).
-				WithHint("create one with `asyncapigen init` or pass --config")
+				WithHint("create one with `asyncapi-gen init` or pass --config")
 		}
 		return nil, diag.List{d}
 	}

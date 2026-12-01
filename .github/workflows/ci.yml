@@ -24,6 +24,14 @@ jobs:
         run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
       - run: go vet ./...
       - run: go test ./...
+      - name: third-party notices are up to date
+        if: runner.os == 'Linux'
+        run: |
+          scripts/third-party-notices.sh
+          if ! git diff --exit-code --stat -- THIRD_PARTY_NOTICES.md; then
+            echo "::error::THIRD_PARTY_NOTICES.md is out of date. Run scripts/third-party-notices.sh and commit the result."
+            exit 1
+          fi
 
   # The golden examples double as a smoke test of the released workflow:
   # generate, then check that the committed expectations are reproduced.
@@ -34,10 +42,10 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - run: go build -o "$RUNNER_TEMP/asyncapigen" ./cmd/asyncapigen
+      - run: go build -o "$RUNNER_TEMP/asyncapi-gen" ./cmd/asyncapi-gen
       - name: generate + validate golden cases
         run: |
           for dir in testdata/golden/*/input; do
-            (cd "$dir" && "$RUNNER_TEMP/asyncapigen" generate --out-dir "$RUNNER_TEMP/out/$(basename "$(dirname "$dir")")")
+            (cd "$dir" && "$RUNNER_TEMP/asyncapi-gen" generate --out-dir "$RUNNER_TEMP/out/$(basename "$(dirname "$dir")")")
           done
-          "$RUNNER_TEMP/asyncapigen" validate "$RUNNER_TEMP"/out/*/*.yaml
+          "$RUNNER_TEMP/asyncapi-gen" validate "$RUNNER_TEMP"/out/*/*.yaml

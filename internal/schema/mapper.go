@@ -9,12 +9,12 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/lewlazarus/asyncapigen/internal/config"
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
-	"github.com/lewlazarus/asyncapigen/internal/loader"
-	"github.com/lewlazarus/asyncapigen/internal/model"
-	"github.com/lewlazarus/asyncapigen/internal/resolve"
+	"github.com/lewlazarus/asyncapi-gen/internal/config"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/loader"
+	"github.com/lewlazarus/asyncapi-gen/internal/model"
+	"github.com/lewlazarus/asyncapi-gen/internal/resolve"
 )
 
 // Mapper maps Go types of one document to schemas.

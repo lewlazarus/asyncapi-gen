@@ -4,9 +4,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
-	"github.com/lewlazarus/asyncapigen/internal/model"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/model"
 )
 
 // Protocol is the AsyncAPI protocol name of NATS servers.

@@ -1,7 +1,7 @@
 # Release configuration: https://goreleaser.com
 version: 2
 
-project_name: asyncapigen
+project_name: asyncapi-gen
 
 before:
   hooks:
@@ -9,9 +9,9 @@ before:
     - go test ./...
 
 builds:
-  - id: asyncapigen
-    main: ./cmd/asyncapigen
-    binary: asyncapigen
+  - id: asyncapi-gen
+    main: ./cmd/asyncapi-gen
+    binary: asyncapi-gen
     env:
       - CGO_ENABLED=0
     goos: [linux, darwin, windows]
@@ -30,6 +30,8 @@ archives:
     files:
       - README.md
       - LICENSE
+      - NOTICE
+      - THIRD_PARTY_NOTICES.md
       - internal/validate/schemas/NOTICE
 
 checksum:

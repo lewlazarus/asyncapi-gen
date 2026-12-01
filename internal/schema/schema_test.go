@@ -12,15 +12,15 @@ import (
 	"github.com/rogpeppe/go-internal/txtar"
 	"go.yaml.in/yaml/v3"
 
-	"github.com/lewlazarus/asyncapigen/internal/binding/nats"
-	"github.com/lewlazarus/asyncapigen/internal/config"
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
-	"github.com/lewlazarus/asyncapigen/internal/loader"
-	"github.com/lewlazarus/asyncapigen/internal/model"
-	"github.com/lewlazarus/asyncapigen/internal/render"
-	"github.com/lewlazarus/asyncapigen/internal/resolve"
-	"github.com/lewlazarus/asyncapigen/internal/schema"
+	"github.com/lewlazarus/asyncapi-gen/internal/binding/nats"
+	"github.com/lewlazarus/asyncapi-gen/internal/config"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/loader"
+	"github.com/lewlazarus/asyncapi-gen/internal/model"
+	"github.com/lewlazarus/asyncapi-gen/internal/render"
+	"github.com/lewlazarus/asyncapi-gen/internal/resolve"
+	"github.com/lewlazarus/asyncapi-gen/internal/schema"
 )
 
 var update = flag.Bool("update", false, "rewrite the want sections of testdata/*.txtar")
@@ -32,7 +32,7 @@ services:
 `
 
 // TestSchemas runs the cases in testdata/*.txtar. Each archive holds a Go
-// module, an optional asyncapigen.yaml, a "payloads" file listing type names
+// module, an optional asyncapi-gen.yaml, a "payloads" file listing type names
 // of package ./m to map as message payloads (one per line), and a "want"
 // file with the rendered payloads, components and diagnostics.
 func TestSchemas(t *testing.T) {

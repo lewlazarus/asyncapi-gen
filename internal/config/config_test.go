@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lewlazarus/asyncapigen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
 )
 
 func load(t *testing.T, yaml string, ov Overrides) (*Config, diag.List) {

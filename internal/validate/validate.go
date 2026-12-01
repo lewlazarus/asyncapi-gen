@@ -17,7 +17,7 @@ import (
 	"golang.org/x/text/language"
 	"golang.org/x/text/message"
 
-	"github.com/lewlazarus/asyncapigen/internal/render"
+	"github.com/lewlazarus/asyncapi-gen/internal/render"
 )
 
 //go:embed schemas/asyncapi-3.0.0.json

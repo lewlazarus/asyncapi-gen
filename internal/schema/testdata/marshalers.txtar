@@ -35,7 +35,7 @@ package decimal
 type Decimal struct{ v int }
 
 func (d Decimal) MarshalJSON() ([]byte, error) { return nil, nil }
--- asyncapigen.yaml --
+-- asyncapi-gen.yaml --
 version: 1
 schema:
   decimal: number

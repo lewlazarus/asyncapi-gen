@@ -9,12 +9,12 @@ import (
 
 	"github.com/rogpeppe/go-internal/txtar"
 
-	"github.com/lewlazarus/asyncapigen/internal/binding/nats"
-	"github.com/lewlazarus/asyncapigen/internal/config"
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
-	"github.com/lewlazarus/asyncapigen/internal/loader"
-	"github.com/lewlazarus/asyncapigen/internal/resolve"
+	"github.com/lewlazarus/asyncapi-gen/internal/binding/nats"
+	"github.com/lewlazarus/asyncapi-gen/internal/config"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/loader"
+	"github.com/lewlazarus/asyncapi-gen/internal/resolve"
 )
 
 // resolveAll loads the archive and resolves the operations of all services.
@@ -105,7 +105,7 @@ go 1.27
 require example.com/contracts v0.0.0
 
 replace example.com/contracts => ../contracts
--- app/asyncapigen.yaml --
+-- app/asyncapi-gen.yaml --
 version: 1
 services:
   - name: users

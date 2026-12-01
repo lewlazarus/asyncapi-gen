@@ -5,16 +5,16 @@ package generate
 import (
 	"strings"
 
-	"github.com/lewlazarus/asyncapigen/internal/binding"
-	"github.com/lewlazarus/asyncapigen/internal/binding/nats"
-	"github.com/lewlazarus/asyncapigen/internal/build"
-	"github.com/lewlazarus/asyncapigen/internal/config"
-	"github.com/lewlazarus/asyncapigen/internal/diag"
-	"github.com/lewlazarus/asyncapigen/internal/directive"
-	"github.com/lewlazarus/asyncapigen/internal/loader"
-	"github.com/lewlazarus/asyncapigen/internal/model"
-	"github.com/lewlazarus/asyncapigen/internal/render"
-	"github.com/lewlazarus/asyncapigen/internal/validate"
+	"github.com/lewlazarus/asyncapi-gen/internal/binding"
+	"github.com/lewlazarus/asyncapi-gen/internal/binding/nats"
+	"github.com/lewlazarus/asyncapi-gen/internal/build"
+	"github.com/lewlazarus/asyncapi-gen/internal/config"
+	"github.com/lewlazarus/asyncapi-gen/internal/diag"
+	"github.com/lewlazarus/asyncapi-gen/internal/directive"
+	"github.com/lewlazarus/asyncapi-gen/internal/loader"
+	"github.com/lewlazarus/asyncapi-gen/internal/model"
+	"github.com/lewlazarus/asyncapi-gen/internal/render"
+	"github.com/lewlazarus/asyncapi-gen/internal/validate"
 )
 
 // Result is one generated document.
@@ -62,7 +62,7 @@ func Run(cfg *config.Config, selected []config.Service) ([]Result, diag.List) {
 }
 
 // check validates a built document against AsyncAPI 3.0.0 (a
-// failure is a bug in asyncapigen) and validates its examples and defaults.
+// failure is a bug in asyncapi-gen) and validates its examples and defaults.
 func check(doc *model.Document, s config.Service) diag.List {
 	var ds diag.List
 	jsonData, err := render.JSONIndent(render.Document(doc))
@@ -75,7 +75,7 @@ func check(doc *model.Document, s config.Service) diag.List {
 		var problems []string
 		problems, err = validate.Document(value)
 		if len(problems) > 0 {
-			ds.Add(diag.New(diag.DocumentInvalid, s.Pos, "generated document of service %q is not valid AsyncAPI %s; this is a bug in asyncapigen, please report it", s.Name, render.AsyncAPIVersion).
+			ds.Add(diag.New(diag.DocumentInvalid, s.Pos, "generated document of service %q is not valid AsyncAPI %s; this is a bug in asyncapi-gen, please report it", s.Name, render.AsyncAPIVersion).
 				WithService(s.Name).WithHint("%s", strings.Join(problems, "\n\t      ")))
 		}
 	}
