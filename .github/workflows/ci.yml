@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - run: go build -o "$RUNNER_TEMP/asyncapi-gen" ./cmd/asyncapi-gen
+      - run: go build -o "$RUNNER_TEMP/asyncapi-gen" .
       - name: generate + validate golden cases
         run: |
           for dir in testdata/golden/*/input; do

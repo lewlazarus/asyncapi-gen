@@ -30,13 +30,13 @@ func (p *Publisher) PublishUserCreated(ctx context.Context, e events.UserCreated
 ## Install
 
 ```bash
-go install github.com/lewlazarus/asyncapi-gen/cmd/asyncapi-gen@latest
+go install github.com/lewlazarus/asyncapi-gen@latest
 ```
 
 Or pin it as a tool of your module (Go ≥ 1.24) and run it with `go tool`:
 
 ```bash
-go get -tool github.com/lewlazarus/asyncapi-gen/cmd/asyncapi-gen@latest
+go get -tool github.com/lewlazarus/asyncapi-gen@latest
 ```
 
 ```bash

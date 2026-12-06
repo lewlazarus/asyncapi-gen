@@ -34,7 +34,7 @@ fence() {
 	echo "## Go standard library and runtime"
 	echo
 	fence "$(go env GOROOT)/LICENSE"
-	go list -deps -f '{{with .Module}}{{if not .Main}}{{.Path}} {{.Version}} {{.Dir}}{{end}}{{end}}' ./cmd/asyncapi-gen |
+	go list -deps -f '{{with .Module}}{{if not .Main}}{{.Path}} {{.Version}} {{.Dir}}{{end}}{{end}}' . |
 		LC_ALL=C sort -u |
 		while read -r path version dir; do
 			echo

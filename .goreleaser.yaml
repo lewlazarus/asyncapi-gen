@@ -10,7 +10,7 @@ before:
 
 builds:
   - id: asyncapi-gen
-    main: ./cmd/asyncapi-gen
+    main: .
     binary: asyncapi-gen
     env:
       - CGO_ENABLED=0
