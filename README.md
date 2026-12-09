@@ -29,11 +29,13 @@ func (p *Publisher) PublishUserCreated(ctx context.Context, e events.UserCreated
 
 ## Install
 
+Requires Go 1.26 or newer.
+
 ```bash
 go install github.com/lewlazarus/asyncapi-gen@latest
 ```
 
-Or pin it as a tool of your module (Go ≥ 1.24) and run it with `go tool`:
+Or pin it as a tool of your module and run it with `go tool`:
 
 ```bash
 go get -tool github.com/lewlazarus/asyncapi-gen@latest
