@@ -4,7 +4,7 @@ OUT-41/42 naming and collisions, AG4005.
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- payloads --
 Node
 PageOfUser

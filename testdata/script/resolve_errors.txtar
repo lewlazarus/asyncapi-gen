@@ -9,7 +9,7 @@ stderr '4 diagnostics \(4 errors, 0 warnings\)'
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 services:

@@ -50,7 +50,7 @@ const twoServices = `
 -- go.mod --
 module example.com/shop
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 services:
@@ -174,7 +174,7 @@ func TestLoad_Errors(t *testing.T) {
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 services:
@@ -187,7 +187,7 @@ package a
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 services:
@@ -200,7 +200,7 @@ package a
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 services:
@@ -221,7 +221,7 @@ type T struct{}
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 services:
@@ -253,7 +253,7 @@ func TestLoad_SharedTypeOnlyPackageIsFine_CFG11(t *testing.T) {
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 services:
@@ -288,7 +288,7 @@ func TestLoad_BuildTags(t *testing.T) {
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 load:
@@ -324,7 +324,7 @@ func TestLoad_BodyStrippingHasNoFalseErrors(t *testing.T) {
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 services:

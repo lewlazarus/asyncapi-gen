@@ -3,7 +3,7 @@ SM-70: headers must be a struct (AG4009); unresolvable headers (AG3004).
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- payloads --
 A
 B

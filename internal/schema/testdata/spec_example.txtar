@@ -3,7 +3,7 @@ The example of docs/spec/02-schema-mapping.md §10.
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- payloads --
 Order
 -- m/m.go --

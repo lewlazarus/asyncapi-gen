@@ -35,7 +35,7 @@ stderr 'AG2002'
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 services:

@@ -25,7 +25,7 @@ exec asyncapi-gen --config custom.yaml generate
 -- go.mod --
 module example.com/shop
 
-go 1.27
+go 1.26
 -- cmd/Users_API/main.go --
 package main
 
@@ -52,7 +52,7 @@ func main() {}
 -- empty/go.mod --
 module example.com/empty
 
-go 1.27
+go 1.26
 -- empty/lib/lib.go --
 package lib
 

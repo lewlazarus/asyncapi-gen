@@ -4,7 +4,7 @@ uuid), marshalers SM-30/31; AG4001/4002/4004; headers SM-70.
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 
 require (
 	github.com/google/uuid v0.0.0
@@ -18,7 +18,7 @@ replace (
 -- fake/uuid/go.mod --
 module github.com/google/uuid
 
-go 1.27
+go 1.26
 -- fake/uuid/uuid.go --
 package uuid
 
@@ -28,7 +28,7 @@ func (u UUID) MarshalText() ([]byte, error) { return nil, nil }
 -- fake/decimal/go.mod --
 module github.com/shopspring/decimal
 
-go 1.27
+go 1.26
 -- fake/decimal/decimal.go --
 package decimal
 

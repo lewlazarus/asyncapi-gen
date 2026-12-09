@@ -56,7 +56,7 @@ const base = `
 -- contracts/go.mod --
 module example.com/contracts
 
-go 1.27
+go 1.26
 -- contracts/events/events.go --
 // Package events holds shared events.
 package events
@@ -100,7 +100,7 @@ func Fn() {}
 -- app/go.mod --
 module example.com/app
 
-go 1.27
+go 1.26
 
 require example.com/contracts v0.0.0
 

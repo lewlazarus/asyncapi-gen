@@ -4,7 +4,7 @@ directly; must match the components of the expected documents.
 -- go.mod --
 module example.com/shop
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 services:

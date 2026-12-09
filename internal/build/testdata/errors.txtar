@@ -4,7 +4,7 @@ AG3009, AG3010, AG3011, AG3012, AG3019, AG3020, AG3021, AG1009.
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- asyncapi-gen.yaml --
 version: 1
 services:

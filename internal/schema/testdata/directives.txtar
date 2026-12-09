@@ -3,7 +3,7 @@ Field and type directives (01 §5.2-5.4), AN-41/AG4006, examples placement.
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- payloads --
 Event
 Tick

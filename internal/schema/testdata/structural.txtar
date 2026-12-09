@@ -4,7 +4,7 @@ policy, SM-40/41 nullability, SM-20 built-ins, AN-31 descriptions.
 -- go.mod --
 module example.com/x
 
-go 1.27
+go 1.26
 -- payloads --
 Basics
 Tags
