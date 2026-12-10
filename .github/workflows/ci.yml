@@ -19,9 +19,6 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - name: gofmt
-        if: runner.os == 'Linux'
-        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
       - run: go vet ./...
       - run: go test ./...
       - name: third-party notices are up to date
@@ -32,6 +29,18 @@ jobs:
             echo "::error::THIRD_PARTY_NOTICES.md is out of date. Run scripts/third-party-notices.sh and commit the result."
             exit 1
           fi
+
+  # Also checks formatting (gofmt, goimports).
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: golangci/golangci-lint-action@v8
+        with:
+          version: v2.16
 
   # The golden examples double as a smoke test of the released workflow:
   # generate, then check that the committed expectations are reproduced.

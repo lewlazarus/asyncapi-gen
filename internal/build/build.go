@@ -47,7 +47,6 @@ type state struct {
 type channel struct {
 	model    *model.Channel
 	messages map[*message]bool
-	paramPos diag.Pos
 }
 
 type message struct {
