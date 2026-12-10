@@ -40,7 +40,7 @@ jobs:
           go-version-file: go.mod
       - uses: golangci/golangci-lint-action@v8
         with:
-          version: v2.11
+          version: v2.16
 
   # The golden examples double as a smoke test of the released workflow:
   # generate, then check that the committed expectations are reproduced.
