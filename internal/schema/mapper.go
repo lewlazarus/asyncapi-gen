@@ -496,8 +496,7 @@ func (m *Mapper) nullable(f jsonField, ds []directive.Directive) bool {
 	if f.omitEmpty || f.quoted {
 		return false
 	}
-	switch types.Unalias(f.typ).(type) {
-	case *types.Pointer:
+	if _, ok := types.Unalias(f.typ).(*types.Pointer); ok {
 		return true
 	}
 	switch f.typ.Underlying().(type) {

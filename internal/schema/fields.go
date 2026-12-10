@@ -31,7 +31,8 @@ func jsonFields(st *types.Struct) []jsonField {
 	}
 	var fields []jsonField
 	current, next := []item{}, []item{{st: st}}
-	count, nextCount := map[*types.Struct]int{}, map[*types.Struct]int{}
+	var count map[*types.Struct]int
+	nextCount := map[*types.Struct]int{}
 	visited := map[*types.Struct]bool{}
 
 	for len(next) > 0 {
